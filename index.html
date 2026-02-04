@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        color: white;
+    }
+
+    .box {
+        background: rgba(0,0,0,0.25);
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        margin-top: 25px;
+        position: relative;
+        height: 120px;
+    }
+
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        position: absolute;
+    }
+
+    #yes {
+        background: #4CAF50;
+        color: white;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 10px;
+    }
+
+    #no {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .love {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        0%,100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="love">❤️</div>
+    <h1>Khushi,<br>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">YES 😍</button>
+        <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 🙈</button>
+    </div>
+</div>
+
+<script>
+    function moveNo() {
+        const noBtn = document.getElementById("no");
+        const maxX = window.innerWidth - 100;
+        const maxY = window.innerHeight - 100;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+        document.body.innerHTML = `
+            <div style="
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+                color:white;
+                text-align:center;
+                font-family:'Segoe UI',sans-serif;
+            ">
+                <h1 style="font-size:2.2rem;">Yayyyy 😍❤️</h1>
+                <p style="font-size:1.2rem; max-width:300px;">
+                    I knew it!  
+                    You just made me the happiest person today 💕  
+                    Happy Valentine’s Day, Khushi 🌹
+                </p>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
